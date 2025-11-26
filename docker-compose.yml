@@ -1,0 +1,26 @@
+services:
+  # PostgreSQL - Banco principal da aplicação
+  postgres:
+    image: postgres:15-alpine
+    container_name: niver-postgres
+    environment:
+      POSTGRES_USER: niver
+      POSTGRES_PASSWORD: niver
+      POSTGRES_DB: niver
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - niver-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U niver -d niver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  postgres_data:
+
+networks:
+  niver-network:
+    driver: bridge
